@@ -1,0 +1,144 @@
+{% extends 'base.html' %}
+
+{% block title %}SkillBridgeAI | Local livelihood matching{% endblock %}
+
+{% block content %}
+<section class="hero-section">
+  <div class="container hero-grid">
+    <div class="hero-copy">
+      <div class="eyebrow">Local opportunity intelligence</div>
+      <h1>Find the right opportunity.<br>Build the right skills.<br>Grow locally.</h1>
+      <p>
+        An intelligent livelihood matching platform that connects people with jobs,
+        training, entrepreneurship, and local support opportunities based on their skills,
+        interests, and location.
+      </p>
+      <div class="cta-row">
+        <a class="button button-primary" href="{{ url_for('onboarding') }}">Create My Profile</a>
+        <a class="button button-secondary" href="{{ url_for('opportunities') }}">Explore Opportunities</a>
+      </div>
+      <div class="demo-row">
+        <span>Try Demo Profile</span>
+        <a href="{{ url_for('demo_profile', slug='data-analyst-aspirant') }}" class="chip">Data Analyst Aspirant</a>
+        <a href="{{ url_for('demo_profile', slug='skilled-technician') }}" class="chip">Skilled Technician</a>
+        <a href="{{ url_for('demo_profile', slug='home-entrepreneur') }}" class="chip">Home Entrepreneur</a>
+      </div>
+    </div>
+
+    <div class="hero-visual" aria-label="SkillBridgeAI dashboard preview">
+      <div class="dashboard-preview">
+        <div class="preview-header">
+          <span class="dot dot-red"></span>
+          <span class="dot dot-yellow"></span>
+          <span class="dot dot-green"></span>
+        </div>
+        <div class="preview-body">
+          <div class="mini-card accent">
+            <small>Recommended</small>
+            <strong>91%</strong>
+          </div>
+          <div class="mini-card">
+            <small>Skill gaps</small>
+            <strong>Power BI</strong>
+          </div>
+          <div class="mini-chart">
+            <span style="height: 40%"></span>
+            <span style="height: 60%"></span>
+            <span style="height: 80%"></span>
+            <span style="height: 92%"></span>
+            <span style="height: 100%"></span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="section-heading">
+      <span class="eyebrow">How it works</span>
+      <h2>Built around your real livelihood journey</h2>
+    </div>
+    <div class="steps-grid">
+      <article class="info-card">
+        <div class="step-number">1</div>
+        <h3>Build your profile</h3>
+        <p>Share your skills, experience, location, and goals.</p>
+      </article>
+      <article class="info-card">
+        <div class="step-number">2</div>
+        <h3>AI understands you</h3>
+        <p>TF-IDF and hybrid matching score your likelihood of fit.</p>
+      </article>
+      <article class="info-card">
+        <div class="step-number">3</div>
+        <h3>Discover opportunities</h3>
+        <p>See ranked opportunities with clear reasons and missing skill gaps.</p>
+      </article>
+      <article class="info-card">
+        <div class="step-number">4</div>
+        <h3>Identify skill gaps</h3>
+        <p>Focus on the next meaningful actions for growth and employment.</p>
+      </article>
+      <article class="info-card">
+        <div class="step-number">5</div>
+        <h3>Take action</h3>
+        <p>Save, apply, track progress, and receive local notifications.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="section section-alt">
+  <div class="container">
+    <div class="section-heading">
+      <span class="eyebrow">Why SkillBridgeAI?</span>
+      <h2>Personalized, explainable, and action-oriented</h2>
+    </div>
+    <div class="feature-grid">
+      <article class="feature-card">
+        <h3>Personalized Matching</h3>
+        <p>Recommendations are based on the individual — not a generic list.</p>
+      </article>
+      <article class="feature-card">
+        <h3>Explainable AI</h3>
+        <p>Every recommendation shows why the result was chosen and what is missing.</p>
+      </article>
+      <article class="feature-card">
+        <h3>Local Opportunities</h3>
+        <p>Match local jobs, apprenticeships, and support programs in the user’s area.</p>
+      </article>
+      <article class="feature-card">
+        <h3>Skill Gap Intelligence</h3>
+        <p>Identify missing capabilities and suggest practical next steps.</p>
+      </article>
+      <article class="feature-card">
+        <h3>Action Tracking</h3>
+        <p>Save, apply, and monitor progress from one simple dashboard.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="section sdg-section">
+  <div class="container">
+    <div class="section-heading">
+      <span class="eyebrow">Impact</span>
+      <h2>Designed to support inclusive local livelihoods</h2>
+    </div>
+    <div class="sdg-grid">
+      <div class="sdg-card">
+        <span class="sdg-badge">SDG 1</span>
+        <h3>No Poverty</h3>
+        <p>Connect people to local opportunities that strengthen income and stability.</p>
+      </div>
+      <div class="sdg-card">
+        <span class="sdg-badge">SDG 8</span>
+        <h3>Decent Work and Economic Growth</h3>
+        <p>Improve access to work, training, and entrepreneurship pathways.</p>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}

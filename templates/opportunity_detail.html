@@ -1,0 +1,108 @@
+{% extends 'base.html' %}
+
+{% block title %}Opportunity Details | SkillBridgeAI{% endblock %}
+
+{% block content %}
+<section class="section">
+  <div class="container detail-layout">
+    {% if error %}
+      <div class="alert alert-error">{{ error }}</div>
+    {% else %}
+    <div class="detail-card">
+      <div class="detail-header-row">
+        <div>
+          <span class="badge badge-{{ opportunity.category|lower|replace(' ', '-') }}">{{ opportunity.category }}</span>
+          <h1>{{ opportunity.title }}</h1>
+          <div class="meta-row detail-meta">
+            <span>{{ opportunity.organization }}</span>
+            <span>{{ opportunity.location }}</span>
+            <span>{{ opportunity.work_type }}</span>
+          </div>
+        </div>
+        <div class="score-box">
+          <strong>{{ match.score|int }}%</strong>
+          <span>Your Match</span>
+        </div>
+      </div>
+
+      <div class="detail-summary-grid">
+        <div class="summary-item"><span>Income</span><strong>{{ opportunity.income_range }}</strong></div>
+        <div class="summary-item"><span>Deadline</span><strong>{{ opportunity.application_deadline }}</strong></div>
+        <div class="summary-item"><span>Eligibility</span><strong>{{ opportunity.eligibility }}</strong></div>
+      </div>
+
+      <div class="breakdown-card">
+        <h3>Detailed match breakdown</h3>
+        <div class="score-breakdown">
+          <div class="score-row"><span>Skill Match</span><div class="progress"><span style="width: {{ match.skill_score }}%"></span></div><strong>{{ match.skill_score|round(0) }}%</strong></div>
+          <div class="score-row"><span>Semantic Match</span><div class="progress"><span style="width: {{ match.semantic_score }}%"></span></div><strong>{{ match.semantic_score|round(0) }}%</strong></div>
+          <div class="score-row"><span>Location Match</span><div class="progress"><span style="width: {{ match.location_score }}%"></span></div><strong>{{ match.location_score|round(0) }}%</strong></div>
+          <div class="score-row"><span>Experience Match</span><div class="progress"><span style="width: {{ match.experience_score }}%"></span></div><strong>{{ match.experience_score|round(0) }}%</strong></div>
+          <div class="score-row"><span>Availability</span><div class="progress"><span style="width: {{ match.availability_score }}%"></span></div><strong>{{ match.availability_score|round(0) }}%</strong></div>
+          <div class="score-row"><span>Interest Match</span><div class="progress"><span style="width: {{ match.interest_score }}%"></span></div><strong>{{ match.interest_score|round(0) }}%</strong></div>
+        </div>
+      </div>
+
+      <div class="detail-columns">
+        <div class="detail-panel">
+          <h3>Why you match</h3>
+          <ul class="check-list">
+            {% for reason in match.reasons %}
+            <li>✓ {{ reason }}</li>
+            {% endfor %}
+          </ul>
+        </div>
+
+        <div class="detail-panel">
+          <h3>Skill gaps</h3>
+          <ul class="warning-list">
+            {% if match.missing_skills %}
+              {% for skill in match.missing_skills %}
+              <li>⚠ {{ skill }}</li>
+              {% endfor %}
+            {% else %}
+              <li>✔ No major skill gaps identified.</li>
+            {% endif %}
+          </ul>
+        </div>
+      </div>
+
+      <div class="detail-panel">
+        <h3>Recommended action</h3>
+        <p>
+          {% if match.missing_skills %}
+            Complete a beginner {{ match.missing_skills[0] }} course before applying.
+          {% else %}
+            You are well matched. Apply now and continue building your profile for future roles.
+          {% endif %}
+        </p>
+      </div>
+
+      <div class="detail-info-grid">
+        <div>
+          <h3>Required skills</h3>
+          <div class="tag-row">
+            {% for skill in opportunity.required_skills.split(',') %}
+            <span class="tag">{{ skill.strip() }}</span>
+            {% endfor %}
+          </div>
+        </div>
+        <div>
+          <h3>Benefits</h3>
+          <p>{{ opportunity.benefits }}</p>
+        </div>
+      </div>
+
+      <div class="detail-actions">
+        <form method="POST" action="{{ url_for('apply_opportunity', opportunity_id=opportunity.id) }}">
+          <button class="button button-primary" type="submit">Apply Now</button>
+        </form>
+        <form method="POST" action="{{ url_for('save_opportunity', opportunity_id=opportunity.id) }}">
+          <button class="button button-secondary" type="submit">Save Opportunity</button>
+        </form>
+      </div>
+    </div>
+    {% endif %}
+  </div>
+</section>
+{% endblock %}

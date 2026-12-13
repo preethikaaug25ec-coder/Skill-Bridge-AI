@@ -1,0 +1,64 @@
+{% extends 'base.html' %}
+
+{% block title %}Skill Growth | SkillBridgeAI{% endblock %}
+
+{% block content %}
+<section class="section">
+  <div class="container">
+    <div class="page-header">
+      <div>
+        <span class="eyebrow">Skill growth plan</span>
+        <h1>Your Skill Growth Plan</h1>
+      </div>
+    </div>
+
+    <div class="skill-grid">
+      <div class="detail-panel">
+        <h3>Current skills</h3>
+        <div class="tag-row">
+          {% for skill in plan.current_skills %}
+          <span class="tag">{{ skill }}</span>
+          {% endfor %}
+        </div>
+      </div>
+      <div class="detail-panel">
+        <h3>Strong areas</h3>
+        <div class="tag-row">
+          {% for skill in plan.strong_areas %}
+          <span class="tag tag-alt">{{ skill }}</span>
+          {% endfor %}
+        </div>
+      </div>
+      <div class="detail-panel full-width">
+        <h3>Skills to develop</h3>
+        <div class="tag-row">
+          {% for skill in plan.skills_to_develop %}
+          <span class="tag warn">{{ skill }}</span>
+          {% endfor %}
+        </div>
+      </div>
+    </div>
+
+    <div class="growth-list">
+      {% for item in plan.details %}
+      <div class="growth-card">
+        <div class="growth-header">
+          <h3>{{ item.skill }}</h3>
+          <span class="progress-meta">Gap: {{ item.gap_level }}%</span>
+        </div>
+        <div class="progress"><span style="width: {{ item.gap_level }}%"></span></div>
+        <p><strong>Why it matters:</strong> {{ item.why }}</p>
+        <p><strong>Recommended learning action:</strong> {{ item.action }}</p>
+        {% if item.related_opportunities %}
+        <div class="tag-row">
+          {% for opp in item.related_opportunities %}
+          <span class="tag">{{ opp.title }}</span>
+          {% endfor %}
+        </div>
+        {% endif %}
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endblock %}

@@ -1,0 +1,30 @@
+{% extends 'base.html' %}
+
+{% block title %}Notifications | SkillBridgeAI{% endblock %}
+
+{% block content %}
+<section class="section">
+  <div class="container narrow-wrap">
+    <div class="panel-header">
+      <div>
+        <span class="eyebrow">Local updates</span>
+        <h1>Notifications</h1>
+      </div>
+    </div>
+
+    <div class="notification-list">
+      {% for item in notifications %}
+      <div class="notification-item {% if item.is_read == 0 %}unread{% endif %}">
+        <div class="notif-dot"></div>
+        <div>
+          <p>{{ item.message }}</p>
+          <small>{{ item.created_at }}</small>
+        </div>
+      </div>
+      {% else %}
+      <div class="empty-state">No notifications right now.</div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endblock %}

@@ -1,0 +1,126 @@
+{% extends 'base.html' %}
+
+{% block title %}Find Opportunities | SkillBridgeAI{% endblock %}
+
+{% block content %}
+<section class="section">
+  <div class="container">
+    <div class="page-header split-header">
+      <div>
+        <span class="eyebrow">Opportunity Explorer</span>
+        <h1>Discover local opportunities</h1>
+      </div>
+      <div class="search-box">
+        <form method="GET" class="filter-form">
+          <input type="text" name="q" value="{{ query }}" placeholder="Search jobs, skills, organizations" />
+          <button class="button button-primary" type="submit">Search</button>
+        </form>
+      </div>
+    </div>
+
+    <div class="filters-card">
+      <form method="GET" class="filter-grid">
+        <label>
+          <span>Category</span>
+          <select name="category">
+            <option value="">Any</option>
+            <option>Employment</option>
+            <option>Training</option>
+            <option>Entrepreneurship</option>
+            <option>Local Support</option>
+          </select>
+        </label>
+        <label>
+          <span>Location</span>
+          <select name="location">
+            <option value="">Any</option>
+            <option>Tirunelveli</option>
+            <option>Madurai</option>
+          </select>
+        </label>
+        <label>
+          <span>Work Type</span>
+          <select name="work_type">
+            <option value="">Any</option>
+            <option>Local</option>
+            <option>Remote</option>
+            <option>Freelance</option>
+          </select>
+        </label>
+        <label>
+          <span>Min Match Score</span>
+          <input type="number" name="min_score" value="0" min="0" max="100" />
+        </label>
+        <label>
+          <span>Experience</span>
+          <input type="number" name="experience" min="0" placeholder="e.g. 2" />
+        </label>
+        <label>
+          <span>Skills</span>
+          <input type="text" name="skills" placeholder="Python, SQL" />
+        </label>
+        <label>
+          <span>Income</span>
+          <input type="text" name="income" placeholder="₹10,000" />
+        </label>
+        <div class="submit-wrap"><button class="button button-primary" type="submit">Apply Filters</button></div>
+      </form>
+    </div>
+
+    <div class="results-bar">
+      <strong>{{ total }} opportunities found</strong>
+      <div class="sort-inline">
+        <span>Sort by:</span>
+        <span class="pill">Recommended</span>
+        <span class="pill muted">Match Score</span>
+        <span class="pill muted">Newest</span>
+        <span class="pill muted">Income</span>
+      </div>
+    </div>
+
+    <div class="opportunity-grid">
+      {% for item in opportunities %}
+      {% set match = item.match %}
+      <article class="opportunity-card">
+        <div class="card-header">
+          <span class="badge badge-{{ item.category|lower|replace(' ', '-') }}">{{ item.category }}</span>
+          <div class="score-wrap">
+            <strong>{{ match.score|int }}%</strong>
+            <small>{% if match.score >= 90 %}Excellent{% elif match.score >= 75 %}Strong{% else %}Good{% endif %}</small>
+          </div>
+        </div>
+        <h3>{{ item.title }}</h3>
+        <div class="meta-row">
+          <span>{{ item.organization }}</span>
+          <span>{{ item.location }}</span>
+        </div>
+        <div class="meta-row small-line">
+          <span>{{ item.work_type }}</span>
+          <span>{{ item.income_range }}</span>
+        </div>
+        <p>{{ item.description[:130] }}{% if item.description|length > 130 %}...{% endif %}</p>
+        <div class="match-outcome">
+          <p><strong>Why it matched:</strong></p>
+          <ul>
+            {% for reason in match.reasons[:3] %}
+            <li>✓ {{ reason }}</li>
+            {% endfor %}
+          </ul>
+        </div>
+        <div class="card-actions">
+          <a class="button button-secondary button-small" href="{{ url_for('opportunity_detail', opportunity_id=item.id) }}">View Details</a>
+          <form method="POST" action="{{ url_for('save_opportunity', opportunity_id=item.id) }}">
+            <button class="button button-ghost button-small" type="submit">Save</button>
+          </form>
+          <form method="POST" action="{{ url_for('apply_opportunity', opportunity_id=item.id) }}">
+            <button class="button button-primary button-small" type="submit">Apply</button>
+          </form>
+        </div>
+      </article>
+      {% else %}
+      <div class="empty-state">No opportunities match your current filters. Try widening the search or editing your profile.</div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endblock %}

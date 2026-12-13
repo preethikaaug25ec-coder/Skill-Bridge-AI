@@ -1,0 +1,57 @@
+{% extends 'base.html' %}
+
+{% block title %}Analytics | SkillBridgeAI{% endblock %}
+
+{% block content %}
+<section class="section">
+  <div class="container">
+    <div class="page-header">
+      <div>
+        <span class="eyebrow">Analytics</span>
+        <h1>Match Analytics</h1>
+      </div>
+    </div>
+
+    <div class="stats-grid admin-grid">
+      <div class="stat-card"><span>Recommendations</span><strong>{{ analytics.total_matches }}</strong></div>
+      <div class="stat-card"><span>Average Score</span><strong>{{ analytics.average_match_score }}</strong></div>
+      <div class="stat-card"><span>Applications Generated</span><strong>{{ analytics.applications }}</strong></div>
+    </div>
+
+    <div class="analytics-grid">
+      <div class="detail-panel">
+        <h3>Most frequently matched skills</h3>
+        <ul class="mini-list">
+          {% for row in analytics.top_matching_skills %}
+          <li>{{ row.skill }} — {{ row.total }}</li>
+          {% endfor %}
+        </ul>
+      </div>
+      <div class="detail-panel">
+        <h3>Most common skill gaps</h3>
+        <ul class="mini-list">
+          {% for row in analytics.missing_skills %}
+          <li>{{ row.skill }} — {{ row.total }}</li>
+          {% endfor %}
+        </ul>
+      </div>
+      <div class="detail-panel">
+        <h3>Top opportunity categories</h3>
+        <ul class="mini-list">
+          {% for row in analytics.popular_categories %}
+          <li>{{ row.category }} — {{ row.total }}</li>
+          {% endfor %}
+        </ul>
+      </div>
+      <div class="detail-panel">
+        <h3>Users by location</h3>
+        <ul class="mini-list">
+          {% for row in analytics.user_locations %}
+          <li>{{ row.location }} — {{ row.total }}</li>
+          {% endfor %}
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}

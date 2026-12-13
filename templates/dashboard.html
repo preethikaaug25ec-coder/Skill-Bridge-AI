@@ -1,0 +1,90 @@
+{% extends 'base.html' %}
+
+{% block title %}Dashboard | SkillBridgeAI{% endblock %}
+
+{% block content %}
+<section class="section dashboard-section">
+  <div class="container">
+    <div class="page-header">
+      <div>
+        <span class="eyebrow">Welcome back</span>
+        <h1>Hello, {{ user.full_name }}</h1>
+      </div>
+      <a class="button button-primary" href="{{ url_for('opportunities') }}">Find My Opportunities</a>
+    </div>
+
+    <div class="stats-grid">
+      <div class="stat-card stat-accent">
+        <span>Recommended</span>
+        <strong>{{ summary.recommended }}</strong>
+      </div>
+      <div class="stat-card">
+        <span>Saved</span>
+        <strong>{{ summary.saved }}</strong>
+      </div>
+      <div class="stat-card">
+        <span>Applied</span>
+        <strong>{{ summary.applied }}</strong>
+      </div>
+      <div class="stat-card">
+        <span>Skill Gaps</span>
+        <strong>{{ summary.skill_gaps }}</strong>
+      </div>
+    </div>
+
+    <div class="panel">
+      <div class="panel-header compact">
+        <h2>Top Matches For You</h2>
+      </div>
+      <div class="opportunity-grid">
+        {% for item in matches %}
+        {% set match = item.match %}
+        <article class="opportunity-card">
+          <div class="card-header">
+            <span class="badge badge-{{ item.category|lower|replace(' ', '-') }}">{{ item.category }}</span>
+            <div class="score-wrap">
+              <strong>{{ match.score|int }}%</strong>
+              <small>{% if match.score >= 90 %}Excellent Match{% elif match.score >= 75 %}Strong Match{% else %}Good Match{% endif %}</small>
+            </div>
+          </div>
+          <h3>{{ item.title }}</h3>
+          <div class="meta-row">
+            <span>{{ item.organization }}</span>
+            <span>{{ item.location }}</span>
+          </div>
+          <div class="meta-row small-line">
+            <span>{{ item.work_type }}</span>
+            <span>{{ item.income_range }}</span>
+          </div>
+          <div class="match-outcome">
+            <p><strong>Why this matches you:</strong></p>
+            <ul>
+              {% for reason in match.reasons[:3] %}
+              <li>✓ {{ reason }}</li>
+              {% endfor %}
+            </ul>
+          </div>
+          {% if match.missing_skills %}
+          <div class="missing-line">
+            <span>Missing:</span>
+            <strong>{{ match.missing_skills[:3]|join(', ') }}</strong>
+          </div>
+          {% endif %}
+          <div class="card-actions">
+            <a class="button button-secondary button-small" href="{{ url_for('opportunity_detail', opportunity_id=item.id) }}">View Details</a>
+            <form method="POST" action="{{ url_for('save_opportunity', opportunity_id=item.id) }}">
+              <button class="button button-ghost button-small" type="submit">Save</button>
+            </form>
+            <form method="POST" action="{{ url_for('apply_opportunity', opportunity_id=item.id) }}">
+              <button class="button button-primary button-small" type="submit">Apply</button>
+            </form>
+          </div>
+        </article>
+        {% else %}
+        <div class="empty-state">No opportunities yet. Update your profile or explore opportunities.</div>
+        {% endfor %}
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}

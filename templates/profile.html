@@ -1,0 +1,44 @@
+cd "c:\Users\ashok\OneDrive\Desktop\SkillbridgeAI"
+python app.py{% extends 'base.html' %}
+
+{% block title %}Profile | SkillBridgeAI{% endblock %}
+
+{% block content %}
+<section class="section">
+  <div class="container narrow-wrap">
+    <div class="panel-header">
+      <div>
+        <span class="eyebrow">My profile</span>
+        <h1>{{ user.full_name }}</h1>
+      </div>
+    </div>
+
+    <div class="profile-summary-grid">
+      <div class="summary-item"><span>Education</span><strong>{{ user.education }}</strong></div>
+      <div class="summary-item"><span>Location</span><strong>{{ user.location }}</strong></div>
+      <div class="summary-item"><span>Experience</span><strong>{{ user.years_experience }} years</strong></div>
+      <div class="summary-item"><span>Availability</span><strong>{{ user.availability }}</strong></div>
+      <div class="summary-item"><span>Work Type</span><strong>{{ user.work_type }}</strong></div>
+      <div class="summary-item"><span>Income</span><strong>{{ user.expected_income or 'Not set' }}</strong></div>
+    </div>
+
+    <div class="detail-panel">
+      <h3>Current skills</h3>
+      <div class="tag-row">
+        {% for skill in user.skills.split(',') %}
+        <span class="tag">{{ skill.strip() }}</span>
+        {% endfor %}
+      </div>
+    </div>
+
+    <div class="detail-panel">
+      <h3>Interests</h3>
+      <div class="tag-row">
+        {% for interest in user.interests.split(',') %}
+        <span class="tag tag-alt">{{ interest.strip() }}</span>
+        {% endfor %}
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}

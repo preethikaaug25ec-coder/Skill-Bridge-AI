@@ -1,0 +1,67 @@
+{% extends 'base.html' %}
+
+{% block title %}Admin Dashboard | SkillBridgeAI{% endblock %}
+
+{% block content %}
+<section class="section">
+  <div class="container">
+    <div class="page-header">
+      <div>
+        <span class="eyebrow">Administration</span>
+        <h1>Admin Dashboard</h1>
+      </div>
+    </div>
+
+    <div class="stats-grid admin-grid">
+      <div class="stat-card"><span>Total Users</span><strong>{{ analytics.total_users }}</strong></div>
+      <div class="stat-card"><span>Total Opportunities</span><strong>{{ analytics.total_opportunities }}</strong></div>
+      <div class="stat-card"><span>Total Matches</span><strong>{{ analytics.total_matches }}</strong></div>
+      <div class="stat-card"><span>Applications</span><strong>{{ analytics.applications }}</strong></div>
+      <div class="stat-card"><span>Average Match Score</span><strong>{{ analytics.average_match_score }}</strong></div>
+    </div>
+
+    <div class="analytics-grid">
+      <div class="detail-panel">
+        <h3>Most Requested Skills</h3>
+        <ul class="mini-list">
+          {% for row in analytics.most_requested_skills %}
+          <li>{{ row.skill }} — {{ row.total }}</li>
+          {% endfor %}
+        </ul>
+      </div>
+      <div class="detail-panel">
+        <h3>Popular Categories</h3>
+        <ul class="mini-list">
+          {% for row in analytics.popular_categories %}
+          <li>{{ row.category }} — {{ row.total }}</li>
+          {% endfor %}
+        </ul>
+      </div>
+      <div class="detail-panel">
+        <h3>Top Locations</h3>
+        <ul class="mini-list">
+          {% for row in analytics.top_locations %}
+          <li>{{ row.location }} — {{ row.total }}</li>
+          {% endfor %}
+        </ul>
+      </div>
+      <div class="detail-panel">
+        <h3>Insights</h3>
+        <ul class="mini-list">
+          {% for insight in insights %}
+          <li>• {{ insight }}</li>
+          {% endfor %}
+        </ul>
+      </div>
+    </div>
+
+    <div class="detail-panel">
+      <h3>Opportunity management</h3>
+      <div class="action-row">
+        <a class="button button-primary" href="{{ url_for('admin_opportunities') }}">Manage Opportunities</a>
+        <a class="button button-secondary" href="{{ url_for('admin_analytics') }}">View Analytics</a>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}

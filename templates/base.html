@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="SkillBridgeAI - local livelihood opportunity matching" />
+    <title>{% block title %}SkillBridgeAI{% endblock %}</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}" />
+    <script defer src="{{ url_for('static', filename='js/app.js') }}"></script>
+    {% block head %}{% endblock %}
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="topbar">
+        <div class="container nav-wrap">
+          <a class="brand" href="{{ url_for('index') }}">
+            <span class="brand-mark">S</span>
+            <span>SkillBridgeAI</span>
+          </a>
+          <nav class="main-nav" id="mainNav">
+            <a href="{{ url_for('dashboard') }}">Dashboard</a>
+            <a href="{{ url_for('opportunities') }}">Find Opportunities</a>
+            <a href="{{ url_for('profile') }}">My Profile</a>
+            <a href="{{ url_for('skill_growth') }}">Skill Growth</a>
+            <a href="{{ url_for('applications') }}">Applications</a>
+            <a href="{{ url_for('notifications_page') }}">Notifications</a>
+            <a href="{{ url_for('admin_dashboard') }}">Admin</a>
+          </nav>
+          <div class="nav-actions">
+            <button class="menu-toggle" aria-label="Toggle menu" id="menuToggle">☰</button>
+            <a class="button button-sm button-primary" href="{{ url_for('onboarding') }}">Build Profile</a>
+          </div>
+        </div>
+      </header>
+
+      <main>
+        {% block content %}{% endblock %}
+      </main>
+
+      <footer class="footer">
+        <div class="container footer-inner">
+          <div>
+            <strong>SkillBridgeAI</strong>
+            <p>Find the right opportunity. Build the right skills. Grow locally.</p>
+          </div>
+          <div class="footer-links">
+            <a href="{{ url_for('index') }}">Home</a>
+            <a href="{{ url_for('opportunities') }}">Opportunities</a>
+            <a href="{{ url_for('admin_dashboard') }}">Admin</a>
+          </div>
+        </div>
+      </footer>
+    </div>
+  </body>
+</html>

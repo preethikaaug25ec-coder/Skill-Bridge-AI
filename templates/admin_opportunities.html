@@ -1,0 +1,79 @@
+{% extends 'base.html' %}
+
+{% block title %}Admin Opportunities | SkillBridgeAI{% endblock %}
+
+{% block content %}
+<section class="section">
+  <div class="container">
+    <div class="page-header">
+      <div>
+        <span class="eyebrow">Admin tools</span>
+        <h1>Opportunity Management</h1>
+      </div>
+    </div>
+
+    <div class="panel">
+      <div class="panel-header compact">
+        <h2>Add Opportunity</h2>
+      </div>
+      <form method="POST" action="{{ url_for('admin_add_opportunity') }}" class="profile-form">
+        <div class="form-grid">
+          <label><span>Title</span><input type="text" name="title" required /></label>
+          <label><span>Category</span><select name="category"><option>Employment</option><option>Training</option><option>Entrepreneurship</option><option>Local Support</option></select></label>
+          <label><span>Organization</span><input type="text" name="organization" required /></label>
+          <label><span>Location</span><input type="text" name="location" required /></label>
+          <label><span>Work Type</span><select name="work_type"><option>Local</option><option>Remote</option><option>Freelance</option></select></label>
+          <label><span>Availability</span><select name="availability"><option>Full-time</option><option>Part-time</option><option>Flexible</option></select></label>
+          <label><span>Income Range</span><input type="text" name="income_range" /></label>
+          <label><span>Deadline</span><input type="date" name="application_deadline" /></label>
+          <label><span>Minimum Experience</span><input type="number" name="minimum_experience" min="0" /></label>
+          <label><span>Education</span><input type="text" name="education_requirement" /></label>
+          <label class="full-span"><span>Required Skills</span><input type="text" name="required_skills" /></label>
+          <label class="full-span"><span>Preferred Skills</span><input type="text" name="preferred_skills" /></label>
+          <label class="full-span"><span>Description</span><textarea name="description" rows="3"></textarea></label>
+          <label class="full-span"><span>Eligibility</span><textarea name="eligibility" rows="2"></textarea></label>
+          <label class="full-span"><span>Benefits</span><textarea name="benefits" rows="2"></textarea></label>
+          <label class="full-span"><span>Contact Info</span><input type="text" name="contact_info" /></label>
+          <label class="full-span"><span>Remote Available</span><input type="checkbox" name="remote_available" /></label>
+        </div>
+        <div class="submit-row"><button class="button button-primary" type="submit">Add Opportunity</button></div>
+      </form>
+    </div>
+
+    <div class="panel table-panel">
+      <div class="panel-header compact">
+        <h2>Current Opportunities</h2>
+      </div>
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th>Title</th>
+            <th>Category</th>
+            <th>Location</th>
+            <th>Work Type</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for opp in opportunities %}
+          <tr>
+            <td>{{ opp.title }}</td>
+            <td>{{ opp.category }}</td>
+            <td>{{ opp.location }}</td>
+            <td>{{ opp.work_type }}</td>
+            <td>
+              <div class="table-actions">
+                <a href="{{ url_for('opportunity_detail', opportunity_id=opp.id) }}">View</a>
+                <form method="POST" action="{{ url_for('admin_delete_opportunity', opportunity_id=opp.id) }}" onsubmit="return confirm('Delete this opportunity?')">
+                  <button class="danger-link" type="submit">Delete</button>
+                </form>
+              </div>
+            </td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+{% endblock %}

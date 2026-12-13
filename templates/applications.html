@@ -1,0 +1,46 @@
+{% extends 'base.html' %}
+
+{% block title %}Applications | SkillBridgeAI{% endblock %}
+
+{% block content %}
+<section class="section">
+  <div class="container two-col">
+    <div class="panel">
+      <div class="panel-header compact">
+        <h2>Application Tracker</h2>
+      </div>
+      <div class="timeline-list">
+        {% for app in applications %}
+        <div class="timeline-item">
+          <span class="status-badge">{{ app.status }}</span>
+          <div>
+            <h3>{{ app.title }}</h3>
+            <p>{{ app.organization }} · {{ app.location }} · {{ app.category }}</p>
+            <small>{{ app.applied_at }}</small>
+          </div>
+        </div>
+        {% else %}
+        <div class="empty-state">No applications yet.</div>
+        {% endfor %}
+      </div>
+    </div>
+
+    <div class="panel">
+      <div class="panel-header compact">
+        <h2>Saved Opportunities</h2>
+      </div>
+      <div class="saved-list">
+        {% for item in saved %}
+        <div class="saved-item">
+          <h3>{{ item.title }}</h3>
+          <p>{{ item.organization }} · {{ item.location }}</p>
+          <small>Saved on {{ item.saved_at }}</small>
+        </div>
+        {% else %}
+        <div class="empty-state">No saved opportunities yet.</div>
+        {% endfor %}
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}
